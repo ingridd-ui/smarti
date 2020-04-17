@@ -1,0 +1,32 @@
+<?php
+$lang["close"] ="Fermer";
+$lang["new"] ="Nouveau";
+$lang["save"] ="Sauvegarder";
+$lang["delete"] ="Supprimer";
+$lang["edit"] ="Editer";
+$lang["action"] ="Action";
+$lang["valider"] ="Valider";
+$lang["home"] ="Accueil";
+
+$lang["DASHBOARD"] ="Tableau de board";
+$lang["parasearch"] ="Paramètre de recherche";
+$lang["anneescholaire"] ="Année scolaire";
+$lang["typebilan"] ="Type de bilan";
+$lang["avecexam"] ="Avec examen";
+$lang["sansexam"] ="Sans examen";
+$lang["search"] ="Réchercher";
+$lang["effectifetudiant"] ="Effectif des étudiants";
+$lang["effectiffiliere"] ="Effectif par filière";
+$lang["depensevsreevenu"] ="Dépense vs Révenu";
+$lang["depmenanprec"] ="Depense mensuelle par rapport à l'année scolaire précédent";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";
+$lang["home"] ="Accueil";

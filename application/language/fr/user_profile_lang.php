@@ -1,0 +1,23 @@
+<?php
+$lang["title"] ="Mon Profile";
+$lang["nomprenom"] ="Nom & prénom";
+$lang["email"] ="Email";
+$lang["login"] ="Nom d'utilisateur";
+$lang["contact"] ="Contact";
+$lang["usergroup"] ="Groupe Utilisateur";
+$lang["modifypwd"] ="Modifier Mot De Passe";
+$lang["close"] ="Fermer";
+$lang["save"] ="Sauvegarder";
+$lang["title_change_pwd"] ="Modification De Mot Passe";
+$lang["oldpwd"] ="Ancien mot de passe";
+$lang["newpwd"] ="Nouveau mot de passe";
+$lang["confpwd"] ="Confirmation";
+$lang["confirmpwd"] ="Ressaisir le nouveau mot de passe";
+$lang["msg_oldpwd_incorrect"] ="Ancien mot de passe incorrect";
+$lang["title_fortpwd"] ="Retrouver Mot De Passe";
+$lang["send"] ="Envoyer";
+$lang["deletepic"] ="Supprimer Photo";
+$lang["selectpic"] ="Selectionner Photo";
+$lang["jssuccessend"] ="Operation terminer avec succès";
+$lang["jsfailend"] ="Operation Echouer ...";
+$lang["jsserverencountererror"] ="Le serveur a du mal à traiter votre demande. Si ce problème persiste reporter nous votre souci ou consulter votre administrateur pour plus d'information.";

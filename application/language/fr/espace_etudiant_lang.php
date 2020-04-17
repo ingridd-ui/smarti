@@ -1,0 +1,2 @@
+<?php
+$lang["close"] ="Fermer";

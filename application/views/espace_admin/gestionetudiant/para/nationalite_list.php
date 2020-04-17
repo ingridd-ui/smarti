@@ -1,0 +1,167 @@
+<div class="vd_head-section clearfix"><!-- header start -->
+    <div class="vd_panel-header">
+        <ul class="breadcrumb">
+            <li><a href="javascript:" onclick="ajaxview('<?php echo base_url(); ?>gestionetudiant/home')"><span class="fa fa-home"></span> <?php echo $this->lang->line('gestion_etudiant'); ?></a> </li>
+            <li><a href="javascript:" onclick=""><span class="fa fa-tasks"></span> <?php echo $this->lang->line('parameter'); ?></a> </li>
+            <li class="active"><span class="fa fa-play"></span>  <?php echo $this->lang->line('nationalite'); ?></li>
+        </ul>
+
+        <div class="vd_panel-menu hidden-sm hidden-xs" data-intro="<strong>Expand Control</strong><br/>To expand content page horizontally, vertically, or Both. If you just need one button just simply remove the other button code." data-step=5  data-position="left">
+            <div data-action="remove-navbar" onclick="koriss_removeNavbar()" data-original-title="Remove Navigation Bar Toggle" data-toggle="tooltip" data-placement="bottom" class="remove-navbar-button menu"> <i class="fa fa-arrows-h"></i> </div>
+            <div data-action="remove-header" onclick="koriss_removeHeader()" data-original-title="Remove Top Menu Toggle" data-toggle="tooltip" data-placement="bottom" class="remove-header-button menu"> <i class="fa fa-arrows-v"></i> </div>
+            <div data-action="fullscreen" onclick="koriss_fullscreen()" data-original-title="Remove Navigation Bar and Top Menu Toggle" data-toggle="tooltip" data-placement="bottom" class="fullscreen-button menu"> <i class="glyphicon glyphicon-fullscreen"></i> </div>
+        </div>
+    </div>
+</div><!-- header end -->
+
+<div class="vd_content-section clearfix"> <!-- Main content start -->
+    <h1 class="page-title">
+        <i class="fa fa-bars"></i> <?php echo $this->lang->line('nationalite'); ?>
+    </h1>
+    <div class="panel widget light-widget panel-bd-top">
+        <div class="panel-heading bordered">
+            <h3 class="panel-title"> <span class="menu-icon"> 
+                    <i class="fa fa-puzzle-piece"></i> 
+                </span><?php echo $this->lang->line('nationalite'); ?></h3>
+            <div class="vd_panel-menu">
+                <div  class="menu entypo-icon"  onclick="ajaxview('<?php echo base_url(); ?>gestionetudiant/nationalitelist')" > <i class="fa fa-refresh"></i> </div>
+                <div onclick="minimize(this)" data-redirect-link="<?php echo base_url(); ?>gestionetudiant/home" data-window-type="flatdiv" data-title="<?php echo $this->lang->line('nationalite'); ?>" class="menu entypo-icon"> <i class="fa fa-minus"></i> </div>
+                <div  data-redirect-link="<?php echo base_url(); ?>gestionetudiant/home" onclick="closewindow(this)" class="menu entypo-icon"> <i class="fa fa-times"></i> </div>
+            </div>
+        </div>
+        <!-- Table -->
+        <div  class="table-responsive">
+            <div class="width-100 text-right koriss-btn-action">
+                <button onclick="addnewrecord()" class="btn btn-sm btn-primary"> <i class="fa fa-plus-square"></i>  <?php echo $this->lang->line('new'); ?></button>
+            </div>
+            <!-- Table -->
+            <table class="table table-hover" id="nationalite_rec_datatable">
+                <thead>
+                    <tr>
+                        <th>
+                            #
+                        </th>
+                        <th>
+                            <?php echo $this->lang->line('description'); ?>
+                        </th>
+                        <th style="max-width: 200px;" class="ac">
+                            <?php echo $this->lang->line('action'); ?>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $n = 0;
+                    if ($dataset) {
+
+                        foreach ($dataset as $row) {
+                            ?>
+                            <tr>
+                                <td><?php echo ++$n; ?></td>
+                                <td>
+                                    <?php echo $row->description; ?>
+                                </td>
+                                <td class="ac">
+                                    <button class='btn btn-xs btn-primary' 
+                                            title="<?php echo $this->lang->line('edit'); ?>" 
+                                            data-code="<?php echo $row->id; ?>" 
+                                            id="ed012-<?php echo $row->id; ?>"
+                                            data-desc="<?php echo $row->description; ?>" 
+                                            onclick='editrecord(this)'> 
+                                        <i class='fa fa-pencil'></i> 
+                                    </button>
+
+                                    <button data-code ="<?php echo $row->id; ?>" 
+                                            title="<?php echo $this->lang->line('delete'); ?>" 
+                                            class='btn btn-xs btn-danger' id="del09-<?php echo $row->id; ?>" 
+                                            onclick='confdel_record(this)'> 
+                                        <i class='fa fa-trash-o'></i> 
+                                    </button>
+                                </td>
+
+                            </tr>
+                            <?php
+                        }
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="panel-footer ar">
+        <button id="btn_para_new_record_01" data-totalrecord="<?php echo $n; ?>" onclick="addnewrecord()" class="btn btn-sm btn-primary"> <i class="fa fa-plus-square"></i> <?php echo $this->lang->line('new'); ?></button>
+    </div>
+</div> <!-- Main content end -->
+
+<script type="text/javascript">
+    jQuery(document).ready(function ($) {
+        if (!skipreadyfunction) {
+            var oTable = $("#nationalite_rec_datatable").dataTable({
+                "language": {"url": "<?php echo base_url(); ?>assets/plugins/dataTables/language.<?php
+                    echo $this->session->userdata('language');
+                    ;
+                    ?>.js"},
+                "iDisplayLength": 10,
+                "aLengthMenu": [10, 25, 50, 100],
+                "sPaginationType": "full_numbers", "aoColumns":
+                        [
+                            null,
+                            null,
+                            {"bSortable": false}
+                        ]
+            });
+        }
+    });
+    skipreadyfunction = true;
+
+
+
+    function editrecord(me) {
+        var code = $(me).attr("data-code");
+        var desc = $(me).attr("data-desc");
+
+        $("#nationalite_rec_datatable").attr("currentEdit", $(me).attr("id"));
+        ajaxpopupform("<?php echo base_url(); ?>gestionetudiant/nationaliteedit", false, false, "me", "code=" + code + "&description=" + desc + "")
+
+    }
+
+    function addnewrecord() {
+        ajaxpopupform("<?php echo base_url(); ?>gestionetudiant/nationalitenew", false, false, "me")
+    }
+
+    function confdel_record(me) {
+        confirmbox("del_record('" + $(me).attr("id") + "')", "<?php echo $this->lang->line('jsconfdeletemsg'); ?>");
+    }
+
+    function del_record(meID) {
+        var code = $("#" + meID).attr("data-code");
+
+        try {
+            $.ajax({
+                type: "POST",
+                url: "<?php echo base_url() ?>gestionetudiant/delete_nationalite",
+                data: {
+                    code: code
+                },
+                success: function (data) {
+                    result = isjson(data);
+                    if (result && $.trim(result.status) == "success") {
+                        $("#btn_para_new_record_01").attr("data-totalrecord", $("#btn_para_new_record_01").attr("data-totalrecord") * 1 - 1)
+                        var oTable = $("#nationalite_rec_datatable").DataTable();
+                        oTable.row($("#" + meID).parent().parent())
+                                .remove()
+                                .draw();
+
+                        notify("<?php echo $this->lang->line('jssuccessend'); ?>", null, "success");
+                    } else {
+                        notify("<?php echo $this->lang->line('jsserverencountererror'); ?>", null, "warning");
+                    }
+                }
+            });
+        } catch (err) {
+
+        }
+
+    }
+</script>
+
