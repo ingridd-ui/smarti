@@ -2426,8 +2426,10 @@ class Finance extends CI_Controller {
                 $data['montantPayer'] = $paiement[$i]->montant;
                 $idPaie = $rs->insert($data, 'dbs_finance_paiement_effectuer_personnel');
                 if ($idPaie) {
-                    $rs->query("Update dbs_rh_personnel_salaire set montantPayer = montantPayer + " . $paiement[$i]->montant .
-                            " where id =" . $rs->escape($paiement[$i]->salaire));
+                    $rs->query(
+                        "Update dbs_rh_personnel_salaire set montantPayer = montantPayer + ? where id = ?",
+                        array((float) $paiement[$i]->montant, $paiement[$i]->salaire)
+                    );
                 }
             }
             print json_encode(array("status" => "success"));
@@ -2717,15 +2719,19 @@ class Finance extends CI_Controller {
                     $data['idSalaire'] = $paiement[$i]->id;
                     $data['montantPayer'] = $paiement[$i]->montant;
                     $rs->insert($data, 'dbs_finance_paiement_effectuer_vacataire');
-                    $rs->query("Update dbs_enseignant_salaire set montantPayer = montantPayer + " . $paiement[$i]->montant .
-                            " where id =" . $rs->escape($paiement[$i]->id));
+                    $rs->query(
+                        "Update dbs_enseignant_salaire set montantPayer = montantPayer + ? where id = ?",
+                        array((float) $paiement[$i]->montant, $paiement[$i]->id)
+                    );
                 } else {
                     $data['idSalaire'] = NULL;
                     $data['idDecompte'] = $paiement[$i]->id;
                     $data['montantPayer'] = $paiement[$i]->montant;
                     $rs->insert($data, 'dbs_finance_paiement_effectuer_vacataire');
-                    $rs->query("Update dbs_planning_cours_decompte set montantPayer = montantPayer + " . $paiement[$i]->montant .
-                            " where id =" . $rs->escape($paiement[$i]->id));
+                    $rs->query(
+                        "Update dbs_planning_cours_decompte set montantPayer = montantPayer + ? where id = ?",
+                        array((float) $paiement[$i]->montant, $paiement[$i]->id)
+                    );
                 }
             }
             print json_encode(array("status" => "success"));
@@ -2739,12 +2745,16 @@ class Finance extends CI_Controller {
         $res = $rs->sql('Select * from dbs_finance_paiement_effectuer_vacataire where id = ? ', $this->input->post('id'));
         $rs->delete(array('id' => $this->input->post('id')), 'dbs_finance_paiement_effectuer_vacataire');
         if ($res[0]->idSalaire > 0) {
-            $rs->query("Update dbs_enseignant_salaire set montantPayer = montantPayer - " . $res[0]->montantPayer .
-                    " where id =" . $res[0]->idSalaire);
+            $rs->query(
+                "Update dbs_enseignant_salaire set montantPayer = montantPayer - ? where id = ?",
+                array((float) $res[0]->montantPayer, $res[0]->idSalaire)
+            );
         }
         if ($res[0]->idDecompte > 0) {
-            $rs->query("Update dbs_planning_cours_decompte set montantPayer = montantPayer - " . $res[0]->montantPayer .
-                    " where id =" . $res[0]->idDecompte);
+            $rs->query(
+                "Update dbs_planning_cours_decompte set montantPayer = montantPayer - ? where id = ?",
+                array((float) $res[0]->montantPayer, $res[0]->idDecompte)
+            );
         }
         print json_encode(array("status" => "success"));
     }

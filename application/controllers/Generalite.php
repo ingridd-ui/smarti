@@ -1988,7 +1988,7 @@ class Generalite extends CI_Controller {
     public function annee_scholaire_liste($ajax = FALSE) {
         $this->lang->load("generalite", $this->session->userdata('language'));
         $rs = new RecordSet();
-        $data["dataset"] = $rs->sql("Select * from dbs_annee_scholaire where idInstitution = " . $this->idInstitution);
+        $data["dataset"] = $rs->sql("Select * from dbs_annee_scholaire where idInstitution = ?", array($this->idInstitution));
         if ($ajax) {
             print json_encode(array("status" => "success", "view" => $this->load->view('espace_admin/generalite/para/anneescholaire_list', $data, TRUE)));
         }
@@ -2035,7 +2035,7 @@ class Generalite extends CI_Controller {
                                                 Order by c.description", array($idIns, $targetCode));
             }
 
-            $rs->sql("Select id, description, type from dbs_budget_category where isDeleted = 0 AND idInstitution = " . $this->idInstitution);
+            $rs->sql("Select id, description, type from dbs_budget_category where isDeleted = 0 AND idInstitution = ?", array($this->idInstitution));
             $data["rsbudgetCategoryList"] = $rs;
             print json_encode(array("status" => "success", "view" => $this->load->view('espace_admin/generalite/para/annee_scholaire_periode_statut', $data, TRUE)));
         }
@@ -2106,7 +2106,7 @@ class Generalite extends CI_Controller {
 //                        }
 //                    }
 //                    if ($data["yearcheckstatus"] !== "nextyearexist") {
-//                        $rs->sql("Select id, description, type from dbs_budget_category where isDeleted = 0 AND idInstitution = " . $this->idInstitution);
+//                        $rs->sql("Select id, description, type from dbs_budget_category where isDeleted = 0 AND idInstitution = ?", array($this->idInstitution));
             $footer = '<button class="btn btn-default" data-dismiss="modal" aria-hidden="true">' . $this->lang->line('close') . '</button><button onclick="conf_save_annee()" class="btn btn-primary" type="button">' . $this->lang->line('save') . '</button>';
             $data["rsbudgetCategoryList"] = $rs;
             print json_encode(array("status" => "success", "view" => $this->load->view('espace_admin/generalite/para/anneescholaire_new', $data, TRUE), "footer" => $footer));

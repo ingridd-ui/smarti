@@ -1889,8 +1889,10 @@ class Module_bourse extends CI_Controller {
         $res = $rs->delete(array('id' => $id), 'dbs_paiement_client');
         if ($res) {
             if ($this->input->post("bank") > 0) {
-                $rs->query("Update dbs_finance_compte_bank set solde = solde - " . $this->input->post("montant") .
-                        " where id =" . $rs->escape($this->input->post("bank")));
+                $rs->query(
+                    "Update dbs_finance_compte_bank set solde = solde - ? where id = ?",
+                    array((float) $this->input->post("montant"), $this->input->post("bank"))
+                );
             }
             $res = $rs->sql('Select * from dbs_paiement_client_facture where idPaie = ?', $id);
             if ($res) {
