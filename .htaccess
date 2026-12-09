@@ -1,0 +1,15 @@
+<FilesMatch "^(db_update\.sql|composer\.(json|lock)|\.gitignore|\.ftpquota|\.DS_Store)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule .* index.php/$0 [PT,L]
+RewriteRule  ^/?ajax/(.*)$	ajax.php?$1 [NC,QSA,L]
