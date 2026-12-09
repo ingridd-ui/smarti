@@ -1,4 +1,4 @@
-<?php header('Content-Type: text/html; chart-set=utf-8'); ?>
+<?php header('Content-Type: text/html; charset=utf-8'); ?>
 <!DOCTYPE html>
 <!--[if IE 8]>			<html class="ie ie8"> <![endif]-->
 <!--[if IE 9]>			<html class="ie ie9"> <![endif]-->
@@ -14,7 +14,7 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
 
     <head>
         <meta charset="utf-8" />
-        <title>GESCO</title>
+        <title>SMARTI</title>
         <meta name="keywords" content="Faso Kombii, Burkina faso, education, ouagadougou," />
         <meta name="author" content="Korgho Issa koriss">
 
@@ -22,13 +22,13 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
         <!--[if IE 7]><link type="text/css" rel="stylesheet" href="css/font-awesome-ie7.min.css"><![endif]--> 
         <!--[if IE]> <link href="css/ie.css" rel="stylesheet" > <![endif]-->
-       <link rel="shortcut icon" href="<?php echo base_url();?>assets/img/sys/favicon.ico">
-        
+        <link rel="shortcut icon" href="<?php echo base_url() ?>assets/img/favicon.png" />
         <link href="<?php echo base_url(); ?>assets/css/core.min.css"  rel="stylesheet" type="text/css">
         <script type="text/javascript" src="<?php echo base_url(); ?>assets/js/pcore/core.min.js"></script>
         <script type="text/javascript" src="<?php echo base_url(); ?>assets/js/pcore/core.lang.<?php echo $this->session->userdata('language'); ?>.min.js"></script>
-        
-        
+        <script src="<?php echo base_url(); ?>assets/plugins/jstree/jstree.min.js" type="text/javascript"></script>
+        <link href="<?php echo base_url(); ?>assets/plugins/jstree/themes/default/style.min.css" rel="stylesheet" type="text/css">
+
         <link href="<?php echo base_url(); ?>assets/custom/custom.css" rel="stylesheet" type="text/css">
         <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!--[if lt IE 9]>
@@ -39,27 +39,11 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
         <script type="text/javascript">
             var base_url = "<?php echo base_url(); ?>";
         </script>
-        
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/amcharts.js" type="text/javascript"></script>      
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/serial.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/pie.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/radar.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/themes/light.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/themes/patterns.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amcharts/themes/chalk.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/ammap/ammap.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/ammap/maps/js/worldLow.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/plugins/amcharts/amstockcharts/amstock.js" type="text/javascript"></script>
-        
-        <script src="<?php echo base_url(); ?>assets/plugins/echarts/echarts-all.js" type="text/javascript"></script>
-        
-        
+
+
     </head>    
 
-    <body id="dashboard" class="<?php
-    echo " " . $this->session->userdata('layout_display') . " ";
-    echo " " . $this->session->flashdata('menu_display') . " ";
-    ?>  nav-right-hide nav-right-start-hide  nav-top-fixed   responsive    clearfix" data-active="dashboard "  data-smooth-scrolling="1">     
+    <body id="dashboard" class="full-layout  nav-right-hide nav-right-start-hide  nav-top-fixed responsive clearfix breakpoint-975" data-active="dashboard "  data-smooth-scrolling="1">     
 
         <div id="lock_screen_page" class="ks-lock-screen clearfix hide">
             <div class="bg_layer">
@@ -70,7 +54,7 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
                 <div class="panel widget">
                     <div class="panel-body">
                         <div style="margin:20px 0 30px 0;" class="login-icon no-bd">
-                            <img style="width:120px; height:120px; " class="img-circle" src="<?php echo base_url().'dbfiles/user_profile/'.$this->session->userdata("user_profile_pic"); ?>" alt="(-_-)" /> 
+                            <img style="width:120px; height:120px; " class="img-circle" src="<?php echo base_url() . 'dbfiles/user_profile/' . $this->session->userdata("picture"); ?>" alt="(-_-)" /> 
                         </div>
                         <form role="form" action="#" id="login-form" class="form-horizontal" novalidate="novalidate">
                             <div class="form-group  mgbt-xs-20">
@@ -127,9 +111,6 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
             </div>
         </div>
     </div>
-
-
-
     <div class="vd_body">
         <!-- Header Start -->
         <header class="header-1" id="header">
@@ -145,21 +126,14 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
                                 <span class="nav-medium-button menu" data-toggle="tooltip" data-placement="bottom" data-original-title="Medium Nav Toggle" data-action="left-small-middle-large">
                                     <i class="fa fa-bars"></i>
                                 </span>
-
                                 <span class="nav-small-button menu" data-toggle="tooltip" data-placement="bottom" data-original-title="Small Nav Toggle" data-action="full-to-middle-layout">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span> 
-
-
-
                             </div>
                             <div class="vd_panel-menu left-pos visible-sm visible-xs">
-
                                 <span class="menu" data-action="toggle-navbar-left">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>  
-
-
                             </div>
                             <div class="vd_panel-menu visible-sm visible-xs">
                                 <span class="menu visible-xs" data-action="submenu">
@@ -290,7 +264,7 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
                                                             <div  data-rel="scroll">	
                                                                 <ul  class="list-wrapper pd-lr-10">
                                                                     <li> 
-                                                                        <a href="<?php echo base_url() . "user/setlanguage/fr"?>"> 
+                                                                        <a href="<?php echo base_url() . "user/setlanguage/fr" ?>"> 
                                                                             <div class="menu-icon vd_yellow"><i class="fa fa-leaf"></i></div> 
                                                                             <div class="menu-text"><?php echo $this->lang->line('fr'); ?></div> 
                                                                         </a> 
@@ -303,12 +277,12 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
                                                                     </li>
                                                                     <?php
                                                                     /*
-                                                                    $lang = $this->config->item("sys_supported_language");
-                                                                    $ar = explode(",", $lang);
-                                                                    if ($ar) {
-                                                                        foreach ($ar as $l) {
-                                                                        }
-                                                                    }*/
+                                                                      $lang = $this->config->item("sys_supported_language");
+                                                                      $ar = explode(",", $lang);
+                                                                      if ($ar) {
+                                                                      foreach ($ar as $l) {
+                                                                      }
+                                                                      } */
                                                                     ?> 
                                                                 </ul>
                                                             </div>                                                                     
@@ -320,10 +294,10 @@ $this->lang->load("sys_layout", $this->session->userdata('language'));
                                             <li id="top-menu-profile" class="profile mega-li"> 
                                                 <a href="javascript:" class="mega-link"  data-action="click-trigger"> 
                                                     <span style="border-radius:30px; margin: 0; padding: 2px;"  class="mega-image thumbnail">
-                                                        <img src="<?php echo base_url().'dbfiles/user_profile/'.$this->session->userdata("user_profile_pic"); ?>" alt="(-_-)" />               
+                                                        <img src="<?php echo base_url() . 'dbfiles/user_profile/' . $this->session->userdata("picture"); ?>" alt="(-_-)" />               
                                                     </span>
                                                     <span class="mega-name">
-                                                        <?php echo element('username', $this->session->userdata('logdata')); ?> <i class="fa fa-caret-down fa-fw"></i> 
+                                                        <?php echo $this->session->userdata('userName'); ?> <i class="fa fa-caret-down fa-fw"></i> 
                                                     </span>
                                                 </a> 
                                                 <div class="vd_mega-menu-content  width-xs-2  left-xs left-sm" data-action="click-target">
