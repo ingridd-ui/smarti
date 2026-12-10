@@ -1782,7 +1782,7 @@ class Gestionetudiant extends CI_Controller {
 
     public function inscription_save() {
         $rs = new RecordSet();
-        $data = $rs->getFormdata(array("nom", "prenom", "sexe", "lieuNaiss", "email", "tel", "tel2", "nomTuteur", "lienParente", "emailTuteur", "occupationTuteur", "adresseDomicile", "idNation", "idPaysnaiss"));
+        $data = $rs->getFormdata(array("ine", "nom", "prenom", "sexe", "lieuNaiss", "email", "tel", "tel2", "nomTuteur", "lienParente", "emailTuteur", "occupationTuteur", "adresseDomicile", "idNation", "idPaysnaiss"));
         $data["matricule"] = $this->etudiant_update_matricule_new();
 
         if ($this->input->post("matricule")) {
@@ -2314,7 +2314,7 @@ class Gestionetudiant extends CI_Controller {
 
     public function inscription_update() {
         $rs = new RecordSet();
-        $data = $rs->getFormdata(array("nom", "prenom", "sexe", "lieuNaiss", "email", "tel", "tel2", "nomTuteur", "contactTuteur", "lienParente", "emailTuteur", "occupationTuteur", "adresseDomicile", "idNation", "idPaysnaiss"));
+        $data = $rs->getFormdata(array("ine", "nom", "prenom", "sexe", "lieuNaiss", "email", "tel", "tel2", "nomTuteur", "contactTuteur", "lienParente", "emailTuteur", "occupationTuteur", "adresseDomicile", "idNation", "idPaysnaiss"));
         $data["dateNaiss"] = $rs->toDate($this->input->post("dateNaiss"));
         $data ["createdBy"] = $this->session->userdata('idUser');
         if (isset($_FILES["avatar_file"]) && $_FILES["avatar_file"]["error"] == 0) {
@@ -2799,7 +2799,7 @@ class Gestionetudiant extends CI_Controller {
     public function etudiant_maj_update() {
         $rs = new RecordSet();
         $idInstitution = $this->session->userdata('idInstitution');
-        $data = $rs->getFormdata(array("matricule", "nom", "prenom", "sexe", "lieuNaiss",
+        $data = $rs->getFormdata(array("matricule", "ine", "nom", "prenom", "sexe", "lieuNaiss",
             "email", "tel", "nomTuteur", "contactTuteur",
             "lienParente", "emailTuteur", "occupationTuteur", "adresseDomicile", "idNation"));
 
@@ -3773,13 +3773,16 @@ class Gestionetudiant extends CI_Controller {
         setlocale(LC_TIME, "fr_FR.utf8");
         $this->load->library('koriss_report');
         $rs = new RecordSet();
-        $res = $rs->sql("SELECT matricule, concat(nom, ' ', prenom) as nompren, date_format(dateInscrit, '%d/%m/%Y') as dateInscrit, dateNaiss as dateNaissFormat, dateNaiss, lieuNaiss, n.description as nationalite, if(sexe='m','monsieur','mademoiselle') as titregenre, if(sexe='m','Masculin','Féminin') as sexe, email, tel, a.description annee, "
+        $res = $rs->sql("SELECT matricule, ine, concat(nom, ' ', prenom) as nompren, date_format(dateInscrit, '%d/%m/%Y') as dateInscrit, dateNaiss as dateNaissFormat, dateNaiss, lieuNaiss, n.description as nationalite, if(sexe='m','monsieur','mademoiselle') as titregenre, if(sexe='m','Masculin','Féminin') as sexe, email, tel, a.description annee, "
                 . "picture, nomTuteur, contactTuteur, emailTuteur, lienParente, adresseDomicile, occupationTuteur, concat(niv.description,', au programme <b>', f.description, '</b>', if(s.id is null,'', concat(' option <b>', s.libelle, '</b>'))) as classe, jesoussignerToP, jesoussignerBottom "
                 . "from ((dbs_etudiant e, dbs_inscription i, dbs_filiere f, dbs_niveau niv, dbs_annee_scholaire a) left outer join dbs_filiere_specialite s on s.id = i.idSpecialite)  left outer join dbs_nationalite n on n.id=e.idNation "
                 . "where a.id = i.idAnnee and i.idEtudiant = e.id and i.idFiliere = f.id and i.idNiveau = niv.id and i.idAnnee =? and i.idFiliere = ? and e.id = ?", array($this->input->post("annee"), $this->input->post("filiere"), $this->input->post("etudiant")));
 
         $this->lang->load("gestion_etudiant", $this->session->userdata('language'));
         $content = '';
+        $ine_html = !empty($res[0]->ine) ? htmlspecialchars($res[0]->ine, ENT_QUOTES, 'UTF-8') : '';
+        $ine_inline = $ine_html !== '' ? " (N° INE : <b>" . $ine_html . "</b>)" : "";
+        $ine_li = $ine_html !== '' ? "<li><b>INE :</b> " . $ine_html . "</li>" : "";
 
         switch ($this->config->item("option_attestation_inscription")) {
             case 'M01':
@@ -3787,7 +3790,7 @@ class Gestionetudiant extends CI_Controller {
                         <div style='font-size:30px; text-align:center; '><b><u>ATTESTATION D'INSCRIPTION</u></b></div>
                         <div style='font-size:23px; line-height:1.6; text-align:justify; padding:0px 20px;'>
                            <p style='text-align:justify; font-size:20px;'>
-                                " . $res[0]->jesoussignerToP . ' ' . $res[0]->titregenre . " <b> " . $res[0]->nompren . "</b> né(e) le  <b>" . strftime("%d %B %Y", strtotime($res[0]->dateNaissFormat)) . "</b> à <b>" . $res[0]->lieuNaiss . "</b> est régulièrement inscrit(e) en <b>" . $res[0]->classe . "</b>, au titre de l'année universitaire <b>" . $res[0]->annee . "</b>.
+                                " . $res[0]->jesoussignerToP . ' ' . $res[0]->titregenre . " <b> " . $res[0]->nompren . "</b>" . $ine_inline . " né(e) le  <b>" . strftime("%d %B %Y", strtotime($res[0]->dateNaissFormat)) . "</b> à <b>" . $res[0]->lieuNaiss . "</b> est régulièrement inscrit(e) en <b>" . $res[0]->classe . "</b>, au titre de l'année universitaire <b>" . $res[0]->annee . "</b>.
                            </p>
                            <p style='text-align:justify;'>
                                En foi de quoi, cette attestation lui est délivrée pour servir et valoir ce que de droit.
@@ -3812,6 +3815,7 @@ class Gestionetudiant extends CI_Controller {
                                     <li><b>Nom & prénom:</b>  " . $res[0]->nompren . "</li>
                                     <li><b>Né(e) le :</b>  " . $res[0]->dateNaiss . " <b>à</b> " . $res[0]->lieuNaiss . "</li>
                                     <li><b>Matricule:</b>  " . $res[0]->matricule . "</li>
+                                    " . $ine_li . "
                                </ul>
                                est régulièrement inscrit(e) dans notre établissement en " . $res[0]->classe . ", au titre de l'année universitaire <b>" . $res[0]->annee . "</b>.
                            </p>

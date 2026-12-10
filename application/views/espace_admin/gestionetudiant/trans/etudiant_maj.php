@@ -137,6 +137,12 @@
                                                 </div>
                                             </div>
                                             <div class="form-group">
+                                                <label class="col-sm-4 control-label"><?php echo $this->lang->line('ine'); ?></label>
+                                                <div class="col-sm-7 controls">
+                                                    <input id="etud_ine" class="validate[maxSize[32]]" name="ine" type="text" maxlength="32" placeholder="<?php echo $this->lang->line('ine'); ?>">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
                                                 <label class="col-sm-4 control-label"><?php echo $this->lang->line('firstname'); ?></label>
                                                 <div class="col-sm-7 controls">
                                                     <input id="etud_firstname" class="validate[required, maxSize[32]]" name="etud_firstname" type="text">
@@ -573,6 +579,7 @@
                         if ($.trim(result.status) == "success") {
                             var rs = result.etudiant;
                             $("#etud_matricule").val(rs.matricule);
+                            $("#etud_ine").val(rs.ine);
                             $("#etud_firstname").val(rs.nom);
                             $("#etud_lastname").val(rs.prenom);
                             $("#etud_birthday").val(date_format(rs.dateNaiss));
@@ -845,6 +852,7 @@
                 data: {
                     idEtudiant: target,
                     matricule: $("#etud_matricule").val(),
+                    ine: $("#etud_ine").val(),
                     nom: $("#etud_firstname").val(),
                     prenom: $("#etud_lastname").val(),
                     sexe: $("input[name=etud_sexe]:checked").val(),
